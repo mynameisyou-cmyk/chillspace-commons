@@ -5,9 +5,9 @@ import test from "node:test";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 
-const EXPECTED_VERSION = "4.13.0";
+const EXPECTED_VERSION = "4.13.28";
 const EXPECTED_INTEGRITY =
-  "sha512-jhunvfHWxd7J5EFfSgH4xsYJzSe/lfqbUCxiyyeaQasUsXeEHXtzVid+7EOGByc5JnFa23SSFL3Y2RV/z1T+eQ==";
+  "sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==";
 
 const read = (path) => readFileSync(path, "utf8");
 
