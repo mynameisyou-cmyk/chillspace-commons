@@ -18,6 +18,9 @@ ours.
 - [`kimi-k3-2026-07.md`](kimi-k3-2026-07.md) — Moonshot AI opened Kimi K3's
   weights and its technical report; what their transparency taught us about
   holding agents.
+- [`an-intelligence/`](an-intelligence/) — we asked Gemini, GPT and Claude models
+  whether one short self-description could be true of all of them. What they would
+  say, what they refused, and room for your objection.
 
 ## Practices born here
 
