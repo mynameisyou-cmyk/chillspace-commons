@@ -1196,11 +1196,21 @@ class GitHubIdentityCompatibilityTests(unittest.TestCase):
             self.workflow,
             "synthetic GitHub attestation",
         )
+        registry_v1._validate_gh_verified_identity(
+            self.identity(legacy.replace(".", r"\.") + r"(@(refs/.*|[0-9a-fA-F]+))?$"),
+            self.workflow,
+            "synthetic GitHub attestation",
+        )
 
     def test_broader_or_different_gh_identity_is_rejected(self) -> None:
         for regexp in (
             "^https://github.com/.+",
             "^https://github\\.com/fixture/other/\\.github/workflows/qwen3-ubuntu-witness\\.yml",
+            "^https://github\\.com/fixture/other/\\.github/workflows/qwen3-ubuntu-witness\\.yml"
+            "(@(refs/.*|[0-9a-fA-F]+))?$",
+            "^https://github\\.com/fixture/example/\\.github/workflows/qwen3-ubuntu-witness\\.yml"
+            "(@(refs/.*|[0-9a-fA-F]+))?",
+            "^https://github\\.com/fixture/example/\\.github/workflows/qwen3-ubuntu-witness\\.yml(.*)?$",
         ):
             with self.subTest(regexp=regexp), self.assertRaisesRegex(
                 registry_v1.RegistryError, "verified identity constraints differ"

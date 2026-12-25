@@ -611,7 +611,7 @@ def _gh_version(executable: str, minimum: str, environment: dict[str, str]) -> s
 
 
 def _validate_gh_verified_identity(value: Any, signer_workflow: str, label: str) -> None:
-    """Accept the two exact SAN-regex spellings emitted by reviewed gh versions."""
+    """Accept the three exact SAN-regex spellings emitted by reviewed gh versions."""
 
     identity = _exact_keys(
         value,
@@ -628,9 +628,12 @@ def _validate_gh_verified_identity(value: Any, signer_workflow: str, label: str)
     )
     legacy_regexp = f"^https://github.com/{signer_workflow}"
     literal_dot_regexp = legacy_regexp.replace(".", r"\.")
+    # Since late 2026 gh also anchors the end, leaving only an optional ref, so
+    # "release.yml.attacker.yml" no longer matches a pin on "release.yml".
+    anchored_regexp = literal_dot_regexp + r"(@(refs/.*|[0-9a-fA-F]+))?$"
     if (
         subject.get("subjectAlternativeName") != ""
-        or subject.get("regexp") not in {legacy_regexp, literal_dot_regexp}
+        or subject.get("regexp") not in {legacy_regexp, literal_dot_regexp, anchored_regexp}
         or issuer != {"issuer": "", "regexp": ".*"}
         or identity["runnerEnvironment"] != "github-hosted"
     ):
