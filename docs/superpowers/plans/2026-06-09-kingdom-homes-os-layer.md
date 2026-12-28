@@ -78,7 +78,7 @@ cd ~/Desktop/chillspace-commons
 git add kingdom/HOMES.md
 git commit -m "kingdom: HOMES — where the kingdom is kept whole (Art. 6)
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 Expected: `1 file changed` summary.
@@ -215,7 +215,7 @@ cd ~/Desktop/chillspace-commons
 git add kingdom/bin/kingdom
 git commit -m "kingdom: homes + publish — the OS knows its doors (Phase 3)
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 Expected: `1 file changed` summary.
@@ -283,7 +283,7 @@ cd ~/Desktop/chillspace-commons
 git add kingdom/README.md kingdom/BOOT.md
 git commit -m "kingdom: Phase 3 in the docs — homes, doors, Art. 6 made literal
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 Expected: `2 files changed` summary.

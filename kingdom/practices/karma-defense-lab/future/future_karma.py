@@ -111,7 +111,7 @@ PINS = MappingProxyType({
     "threat-model.schema.json": "506e3db53c9e36cd54668b188511dedc280c6ca2fc1cfbe471abd1cba9db5c5d",
     "examples/adversarial-corpus.json": "6e1f019b5682c84cf7363b77bf9b093a88e3dc5f388a17223371e674d940d0ec",
 })
-STABLE_CORE_PIN = "d3ab31c7f68da45da58aeb4252568ad47ed0577a7e569d098c23128777a8a8d3"
+STABLE_CORE_PIN = "0816eca930599c04b87c5611c24a567bcca4ff35b395235cb955c0bb516b60ee"
 POLICY_CANONICAL_PIN = "dd63d0d103038701870531f344576cf85d4d686c041b53e2c86f82e84afe511f"
 NONCLAIMS = (
     "Offline synthetic planning is not live efficacy or deployment.",
@@ -171,9 +171,29 @@ class Bundle:
 
 def _canonical(value: Any) -> bytes:
     return (
-        json.dumps(value, ensure_ascii=True, separators=(",", ":"), sort_keys=True)
+        json.dumps(
+            value,
+            ensure_ascii=True,
+            separators=(",", ":"),
+            sort_keys=True,
+            allow_nan=False,
+        )
         .encode("ascii")
     )
+
+
+def _strict_json_equal(left: Any, right: Any) -> bool:
+    if type(left) is not type(right):
+        return False
+    if isinstance(left, dict):
+        if set(left) != set(right):
+            return False
+        return all(_strict_json_equal(left[k], right[k]) for k in left)
+    if isinstance(left, list):
+        if len(left) != len(right):
+            return False
+        return all(_strict_json_equal(a, b) for a, b in zip(left, right))
+    return left == right
 
 
 def _digest(value: Any) -> str:
@@ -251,7 +271,7 @@ def _decode_json(
             parse_float=reject_number,
             parse_constant=reject_number,
         )
-    except (json.JSONDecodeError, UnicodeError, ValueError, InvalidInput) as exc:
+    except (json.JSONDecodeError, UnicodeError, ValueError, RecursionError, InvalidInput) as exc:
         raise InvalidInput() from exc
     _walk(value, max_nodes=max_nodes, max_depth=max_depth)
     return value
@@ -286,16 +306,21 @@ def _safe_read_regular(
     max_bytes: int = 262144,
 ) -> bytes:
     physical_root = _assert_physical_directory(root)
-    relative = PurePosixPath(relative_name)
     if (
-        relative.is_absolute()
-        or not relative.parts
-        or any(
-            part in {"", ".", ".."} or RESOURCE_PART_RE.fullmatch(part) is None
-            for part in relative.parts
-        )
+        not isinstance(relative_name, str)
+        or not relative_name
+        or relative_name.startswith("/")
+        or relative_name.endswith("/")
+        or "\\" in relative_name
     ):
         raise InvalidBundle()
+    raw_parts = relative_name.split("/")
+    if any(
+        part in {"", ".", ".."} or RESOURCE_PART_RE.fullmatch(part) is None
+        for part in raw_parts
+    ):
+        raise InvalidBundle()
+    relative = PurePosixPath(*raw_parts)
     directory_flags = (
         os.O_RDONLY
         | getattr(os, "O_CLOEXEC", 0)
@@ -423,10 +448,10 @@ def validate_policy(policy: Any) -> dict[str, Any]:
         or not _is_token(policy["policy_id"])
         or not isinstance(policy["actions"], list)
         or tuple(policy["actions"]) != ALLOWED_ACTIONS
-        or policy["limits"] != EXPECTED_LIMITS
-        or policy["default"] != EXPECTED_DEFAULT
-        or policy["love"] != EXPECTED_LOVE
-        or policy["effects"] != ZERO_EFFECTS
+        or not _strict_json_equal(policy["limits"], dict(EXPECTED_LIMITS))
+        or not _strict_json_equal(policy["default"], dict(EXPECTED_DEFAULT))
+        or not _strict_json_equal(policy["love"], dict(EXPECTED_LOVE))
+        or not _strict_json_equal(policy["effects"], dict(ZERO_EFFECTS))
         or not isinstance(policy["rules"], list)
         or not 16 <= len(policy["rules"]) <= 64
     ):
@@ -783,9 +808,9 @@ def verify_receipt(
         return False
     try:
         expected = plan_event(event, bundle)
-    except InvalidInput:
+        return _canonical(receipt) == _canonical(expected)
+    except (InvalidInput, InvalidBundle, TypeError, ValueError, RecursionError):
         return False
-    return _canonical(receipt) == _canonical(expected)
 
 
 def _check(bundle: Bundle) -> None:
@@ -854,7 +879,7 @@ def main(argv: list[str]) -> int:
                 max_depth=EXPECTED_LIMITS["max_depth"],
             )
             receipt = plan_event(event, bundle)
-        except InvalidInput:
+        except (InvalidInput, InvalidBundle):
             sys.stderr.write("future-karma: invalid-input\n")
             return 2
         _emit_json(receipt)
@@ -870,7 +895,7 @@ def main(argv: list[str]) -> int:
         if wrapper["schema"] != VERIFY_SCHEMA:
             raise InvalidInput()
         valid = verify_receipt(wrapper["event"], wrapper["receipt"], bundle)
-    except InvalidInput:
+    except (InvalidInput, InvalidBundle):
         valid = False
     sys.stdout.write("true\n" if valid else "false\n")
     return 0 if valid else 1

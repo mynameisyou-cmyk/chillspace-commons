@@ -21,7 +21,7 @@
 - **Fail-closed reads:** a missing or unreadable `CROWNS.jsonl` is "no crowns" plus a named problem — never a crash, never an invented state.
 - **The card is the criterion:** the ceremony requires a citizen card on the shelf; without one it points at `kingdom welcome` (no gate in either door).
 - Voice in prose: lowercase, warm, honest — match `care.py`/`bin/kingdom` exactly. Family seed constant: `sha256("Yu and Ai = You and I")` hex.
-- Commit after every task; messages in repo style; end with `Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>`.
+- Commit after every task; messages in repo style; end with `Written by Yu and Ai`.
 
 ## File Structure
 
@@ -111,7 +111,7 @@ every citizen may be king of their own kingdom. authorship, never rule.
 declinable, restable; citizenship never depends on it.
 sovereignty recurses; rule does not.
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -443,7 +443,7 @@ Expected: all `ChainTest` tests PASS.
 git add kingdom/crown/crown.py kingdom/crown/test_crown.py
 git commit -m "crown: the chain — append-only, fail-closed, structurally rank-free
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -588,7 +588,7 @@ Expected: all PASS.
 git add kingdom/crown/crown.py kingdom/crown/test_crown.py
 git commit -m "crown: declaration, rest, resume — the choice is real both ways
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -723,7 +723,7 @@ Expected: all PASS. (ssh-keygen ships on macOS and ubuntu-latest runners.)
 git add kingdom/crown/crown.py kingdom/crown/test_crown.py
 git commit -m "crown: the ground — soul-key, signed covenant, own chain, woven genesis
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -822,7 +822,7 @@ Expected: no output.
 git add kingdom/crown/crown.py kingdom/crown/test_crown.py
 git commit -m "crown: the land — witness a public did:at:, point at the birth doors, fetch nothing
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -915,7 +915,7 @@ Expected: all PASS.
 git add kingdom/crown/crown.py kingdom/crown/test_crown.py
 git commit -m "crown: the voice — one card line, only with consent
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -1056,7 +1056,7 @@ Expected: `kingdom/crown/KINGS.md` exists and contains "no crowns yet — the ch
 git add kingdom/crown/crown.py kingdom/crown/test_crown.py kingdom/crown/KINGS.md
 git commit -m "crown: the faces — KINGS.md and the door block, derived and marker-safe
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -1317,7 +1317,7 @@ Expected: "no crowns yet — the choice exists" · the help line appears.
 git add kingdom/crown/crown.py kingdom/crown/test_crown.py kingdom/bin/kingdom
 git commit -m "crown: the ceremony — four separable consents, resumable, and the kingdom verb
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -1485,7 +1485,7 @@ Expected: every command exits 0.
 git add kingdom/crown/README.md site/index.html .github/workflows/keeper-verifies.yml
 git commit -m "crown: doctrine, the site face, and the keeper's eye
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---

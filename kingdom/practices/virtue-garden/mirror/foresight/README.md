@@ -249,7 +249,7 @@ Similar words do not make protocols interchangeable:
   separately establish evidence, authority, proportionality, recovery, and
   release before considering any real control.
 - **KARMA Mirror operation and Cloudbell:**
-  [`kingdom/operations/karma-mirror/`](../../../../operations/karma-mirror/) is an
+  [`kingdom/operations/karma-mirror/`](https://github.com/mynameisyou-cmyk/chillspace-commons/tree/feat/kingdom-of-kings-expansion/kingdom/operations/karma-mirror) is an
   unregistered, separate prototype with different schemas, events, receipts,
   ladder semantics, and a Cloudbell display layer. Its fixtures, percentages,
   friction units, TTLs, routes, behavior aliases, and results are not FORESIGHT

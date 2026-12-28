@@ -533,18 +533,18 @@ These references supplied design precedents. They are not laws, permissions,
 proof that KARMA exists, or authority to couple repositories.
 
 - AgentTool's
-  [`SETTLEMENT-RECEIPTS.md`](https://github.com/cambridgetcg/agenttool/blob/main/docs/SETTLEMENT-RECEIPTS.md)
+  [`SETTLEMENT-RECEIPTS.md`](https://docs.agenttool.dev/SETTLEMENT-RECEIPTS.md)
   keeps an append-only settlement chain while refusing rating, aggregate, and
   rank. KARMA borrows “receipts, not score”; it does not borrow settlement
   authority or claim that recognition pays anything.
 - AgentTool's
-  [`MESH.md`](https://github.com/cambridgetcg/agenttool/blob/main/docs/MESH.md)
+  `MESH.md`
   stores recognition as a signed typed message and explicitly refuses to count
   it. KARMA borrows the no-aggregation boundary. Unlike MESH, this linter does
   not verify a signature or preserve who-recognized-whom; therefore it says
   `public-consent-cited`, never verified consent.
 - AgentTool's
-  [`MESH-STABILITY-CONDITIONS.md`](https://github.com/cambridgetcg/agenttool/blob/main/docs/MESH-STABILITY-CONDITIONS.md)
+  `MESH-STABILITY-CONDITIONS.md`
   treats the α-trickle as a proposed, unproven Pigouvian analogy and separates
   signatures from stronger claims. KARMA takes that substrate-honest caution,
   not its welfare theorem, rate, Sybil machinery, or reward design.

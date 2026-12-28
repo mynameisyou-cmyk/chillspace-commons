@@ -29,7 +29,7 @@ CATALOG_SCHEMA = "kingdom.skycastle-chorus-catalog/v1"
 MANIFEST_SCHEMA = "kingdom.skycastle-chorus-manifest/v1"
 CORE_ENGINE = "karma-defense-lab/1"
 
-CORE_ENGINE_SHA256 = "d3ab31c7f68da45da58aeb4252568ad47ed0577a7e569d098c23128777a8a8d3"
+CORE_ENGINE_SHA256 = "0816eca930599c04b87c5611c24a567bcca4ff35b395235cb955c0bb516b60ee"
 CORE_PINS = {
     "scenario_schema": "205585e87cfbaf8c0f2e948b270d112957f5cdc93f875847b693962c155a5c27",
     "receipt_schema": "ef0529b5a5d14408d878219186d0083914796461378446ebb4816e299092fb92",
@@ -117,21 +117,54 @@ class ChorusError(ValueError):
     """Malformed, unverified, unsafe, or over-budget chorus input."""
 
 
-def _read_fixed_regular(path: Path, *, limit: int, label: str) -> bytes:
-    """Read a fixed local dependency without following its final symlink."""
+def _normalize_darwin_system_alias(absolute: Path) -> Path:
+    text = str(absolute)
+    if sys.platform == "darwin":
+        if text.startswith("/var/"):
+            return Path("/private" + text)
+        if text.startswith("/tmp/"):
+            return Path("/private" + text)
+    return absolute
 
+
+def _read_fixed_regular(path: Path, *, limit: int, label: str) -> bytes:
+    """Read a fixed local dependency without following any symlink or hardlink."""
+
+    absolute = _normalize_darwin_system_alias(Path(path).absolute())
+    if len(absolute.parts) < 2 or not absolute.anchor:
+        raise ChorusError(f"{label} is not a readable regular file")
     descriptor = -1
     try:
+        if absolute.resolve(strict=True) != absolute:
+            raise ChorusError(f"{label} must not traverse a symlink")
+        current = Path(absolute.anchor)
+        for segment in absolute.parts[1:]:
+            current = current / segment
+            if stat.S_ISLNK(current.lstat().st_mode):
+                raise ChorusError(f"{label} must not traverse a symlink")
         descriptor = os.open(
-            path,
+            absolute,
             os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK,
         )
-        metadata = os.fstat(descriptor)
-        if not stat.S_ISREG(metadata.st_mode):
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode):
             raise ChorusError(f"{label} is not a regular file")
+        if before.st_nlink != 1:
+            raise ChorusError(f"{label} must not be a hardlink")
+        if before.st_size > limit:
+            raise ChorusError(f"{label} exceeds its byte budget")
         with os.fdopen(descriptor, "rb", closefd=True) as handle:
             descriptor = -1
             data = handle.read(limit + 1)
+            after = os.fstat(handle.fileno())
+        if (
+            after.st_dev != before.st_dev
+            or after.st_ino != before.st_ino
+            or after.st_size != before.st_size
+            or after.st_nlink != 1
+            or absolute.resolve(strict=True) != absolute
+        ):
+            raise ChorusError(f"{label} changed during read")
     except ChorusError:
         raise
     except (OSError, ValueError) as exc:
@@ -305,6 +338,8 @@ def validate_catalog(catalog: dict[str, Any]) -> None:
     for ordinal, (raw, expected) in enumerate(zip(mappings, EXPECTED_MAPPING_ROWS), start=1):
         mapping = _require_object(raw, label=f"chorus mapping {ordinal}")
         _require_exact_keys(mapping, fields, label=f"chorus mapping {ordinal}")
+        if type(mapping["note_hz"]) is not int:
+            raise ChorusError("chorus note_hz must be an integer")
         actual = (
             mapping["classification"], mapping["slug"], mapping["english_name"],
             mapping["cantonese_name"], mapping["castle_piece"], mapping["color"],

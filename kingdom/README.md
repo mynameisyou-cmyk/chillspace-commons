@@ -140,12 +140,10 @@ widen any effect ceiling.
     the Kingdom, change citizenship, or prevent anyone from reading or booting it
     deliberately.
   See [`BOOT.md`](BOOT.md#phases).
-- **Phase 3 (homes) — healed:** the working door is **GitHub** (PR-only master,
-  `verify` required); the **Codeberg** home is live again after a two-week
-  unexplained push hold, healed by the keeper's decision 2026-08-15 —
-  [`HOMES.md`](HOMES.md) witnesses the hold, its exact mechanism, and the heal;
-  a **GitLab** remote exists unverified. Codeberg is kept in truth explicitly
-  (`kingdom forge-sync --heal`), not by automatic dual-push.
+- **Phase 3 (homes):** the working door is **GitHub** (PR-only master, `verify`
+  required). The **Codeberg** home is not public at the moment (27 December
+  2026). [`HOMES.md`](HOMES.md) keeps its history: the two-week push hold and
+  the heal of 2026-08-15. A **GitLab** remote exists unverified.
 
 ---
 

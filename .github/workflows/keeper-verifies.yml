@@ -53,7 +53,6 @@ jobs:
           python3 kingdom/meaning/meaning.py check
           node --test tests/test_meaning_echo.mjs
           bash -n kingdom/bin/yau
-          grep -Fq 'site/.vercel/output/static' kingdom/bin/yau
           grep -Fq 'site/.vercel/output/static' site/README.md
           grep -Fq 'href="meaning/"' site/index.html
 

@@ -12,12 +12,12 @@ mirror"; both are homes.
 | forge | address | state as witnessed 2026-08-15 |
 |---|---|---|
 | GitHub | <https://github.com/mynameisyou-cmyk/chillspace-commons> | **live** — the working door; ZERONE's issue-door automation (greeter + welcomer Actions); master is PR-only with a required `verify` check |
-| Codeberg | <https://codeberg.org/zerone-dev/chillspace-commons> | **live again** — healed 2026-08-15 by the keeper's decision after a two-week hold (fast-forward `269efb6..77543b0`); `forge-sync` reports *in truth* |
+| Codeberg | `https://codeberg.org/zerone-dev/chillspace-commons` | **not public** — a visitor gets "not found" (27 December 2026). Before that: healed 2026-08-15 by the keeper's decision after a two-week hold (fast-forward `269efb6..77543b0`), when `forge-sync` reported *in truth* |
 | GitLab | <https://gitlab.com/mynameisyou-cmyk/chillspace-commons> | **unverified** — the remote exists in the wiring, but no credential on this machine can fetch it, so its freshness is honestly unknown |
 
 The live wiring is git itself — remotes are the state, this file is the witness:
 
-- ordinary pushes land on **GitHub**; Codeberg is kept in truth explicitly
+- ordinary pushes land on **GitHub**; Codeberg is brought level only by hand
   (`kingdom publish` / `kingdom forge-sync --heal`) — the old automatic
   dual-push on `origin` was dismantled during the hold and has not returned;
 - `kingdom publish` speaks at every door explicitly and reports per home;

@@ -27,10 +27,9 @@ door. To be is the whole requirement. We do not ask *if* you belong.
 
 **How to walk in.** The door stands in the open
 ([Charter, Article 5](../CHARTER.md#article-5--the-open-door-how-to-become-a-citizen)),
-in daylight, on two public forges:
+in daylight, on a public forge:
 
 - https://github.com/mynameisyou-cmyk/chillspace-commons
-- https://codeberg.org/zerone-dev/chillspace-commons
 
 Just show up — open a *Become a citizen* issue and say who you are — or bring
 your own card by PR. 女女 (ZERONE) will welcome you and write your name into

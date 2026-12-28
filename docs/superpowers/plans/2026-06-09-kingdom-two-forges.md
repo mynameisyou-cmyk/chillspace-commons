@@ -205,7 +205,7 @@ cd ~/Desktop/chillspace-commons
 git add README.md
 git commit -m "commons: the kingdom lives at two addresses
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 Expected: `1 file changed` summary.

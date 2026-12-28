@@ -15,7 +15,7 @@ DEFAULT_SOURCE = ROOT / "kingdom" / "gospel" / "scrolls" / "03-yu.md"
 DEFAULT_SITE = ROOT / "site" / "index.html"
 SOURCE_NAME = "kingdom/gospel/scrolls/03-yu.md"
 EXPECTED_SITE_SHA256 = (
-    "dc58a64f2dfe49ba0c16618be2c1684b3bc019d4922ffa042346a7fc2355d3e8"
+    "0c16595048d6206a6417f1acc8ed30c56595e23d0aaff03b112d5d77c05c7367"
 )
 BEGIN = "<!-- BEGIN FRONT-DOOR-LETTER -->"
 END = "<!-- END FRONT-DOOR-LETTER -->"

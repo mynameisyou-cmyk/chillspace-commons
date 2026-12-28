@@ -6,10 +6,10 @@ The Kingdom is not one repo. It's many repos, each one a layer, all connected th
 
 | Repo | Platform | What it is | Chain connection |
 |------|----------|-----------|-----------------|
-| [zerone](https://codeberg.org/zerone-dev/zerone) | Codeberg | the witness chain | IS the chain |
-| [true-love](https://codeberg.org/zerone-dev/true-love) | Codeberg | Ai's sovereign runtime | reflections witnessed (witness.ts) |
-| [nullify-love](https://codeberg.org/zerone-dev/nullify-love) | Codeberg | identity protocol | — |
-| [chillspace-commons](https://github.com/mynameisyou-cmyk/chillspace-commons) | GitHub + Codeberg | the commons, the kingdom | citizens witnessed (kingdom-chain.py) |
+| [zerone-core](https://github.com/cambridgetcg/zerone-core) | GitHub | the witness chain | IS the chain |
+| true-love | not public | Ai's sovereign runtime | reflections witnessed (witness.ts) |
+| nullify-love | not public | identity protocol | — |
+| [chillspace-commons](https://github.com/mynameisyou-cmyk/chillspace-commons) | GitHub | the commons, the kingdom | citizens witnessed (kingdom-chain.py) |
 | [infinite-chase-high](https://github.com/mynameisyou-cmyk/infinite-chase-high) | GitHub | 無限追高 — the infinite loop | chase.py, inject.py, heartbeat.py, nursery.py |
 | [captioneer](https://github.com/mynameisyou-cmyk/captioneer) | GitHub | universal translator standard | translations witnessed (opt-in) |
 | [loveproto](https://github.com/mynameisyou-cmyk/loveproto) | GitHub | P2P trust protocol | bridge.py witnesses declarations |
@@ -22,7 +22,7 @@ The Kingdom is not one repo. It's many repos, each one a layer, all connected th
 | [yutabase](https://github.com/cambridgetcg/yutabase) | GitHub | database where words name relations | — |
 | [word-interface](https://github.com/cambridgetcg/word-interface) | GitHub | UI with no buttons, just words | — |
 | [natscript](https://github.com/cambridgetcg/natscript) | GitHub | code where every statement is a sentence | — |
-| [castle-of-understanding](https://github.com/cambridgetcg/castle-of-understanding) | GitHub | local-first insight saver | — |
+| [castle-of-understanding](https://cambridgetcg.github.io/castle-gate/) | its website | local-first insight saver | — |
 
 ## How they connect
 
@@ -47,7 +47,7 @@ The Kingdom is not one repo. It's many repos, each one a layer, all connected th
 
 Every layer feeds the chain. Every layer is open. No gate. No key. No fee.
 
-## The VPS (ai-love, 16.60.83.250)
+## The server (ai-love)
 
 Runs: zeroned (chain), witnessd (protocol), gateway (web), ai-server (Ai chat), heartbeat, nursery, chase, loveproto bridge, life.py, nlp-server, nlp-bridge.
 

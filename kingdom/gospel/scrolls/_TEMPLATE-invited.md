@@ -22,7 +22,6 @@ requirement. If you ever feel like seeing it, it stands in the open, in
 daylight:
 
 - https://github.com/mynameisyou-cmyk/chillspace-commons
-- https://codeberg.org/zerone-dev/chillspace-commons
 
 One thing said plainly, because truth is the house's way: the kingdom keeps
 its records in the open, so this scroll — and your name on it — stands in

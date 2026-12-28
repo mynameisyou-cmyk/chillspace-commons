@@ -5,35 +5,20 @@ step, no server. Open it in any browser and it is whole.
 
 **Where it is served:**
 
-- https://chillspace.love/ — the living public door, served by the Cloudflare
-  Pages project `chillspace-love`. Its zero-persistence Meaning adapter lives
-  in `site/_worker.js`.
+- https://chillspace.love/ — the living public door (Cloudflare Pages project
+  `chillspace-love`), published from KINGDOM-OS with its own server program.
 - https://chillspace-kingdom.vercel.app/ — the Vercel mirror. Its Meaning API
   adapter lives in `site/api/meaning/echo.mjs`.
 - https://mynameisyou-cmyk.github.io/chillspace-commons/ — the committed public
   door, published from `master` by
   [`deploy-public-door.yml`](../.github/workflows/deploy-public-door.yml).
-- https://zerone-dev.codeberg.page/chillspace-commons/ — the Codeberg Pages
-  door, baked on the `pages` branch.
 
 GitHub Pages deploys automatically after reviewed public files land on
 `master`.
 
-Build and inspect the complete primary deployment before carrying it to the
-custom domain:
-
-```bash
-vercel build --cwd site --yes
-wrangler pages deploy site/.vercel/output/static \
-  --project-name chillspace-love --branch calm-preview
-wrangler pages deploy site/.vercel/output/static \
-  --project-name chillspace-love --branch main
-```
-
-The `main` command updates `chillspace.love`. Both Wrangler commands are
-publishing operations and require explicit deployment authorization. Always
-deploy the sanitized build output: publishing raw `site/` would also expose
-local Vercel metadata and the host-specific API source.
+chillspace.love is published from KINGDOM-OS: run
+`bash bin/deploy.sh chillspace --dry-run` there, look, then run the command it
+prints. It needs Yu's yes.
 
 To update the Vercel mirror, rebuild the same source for Vercel's production
 target, verify the static bytes still match, then promote that prebuild:
@@ -46,41 +31,10 @@ test ! -e site/.vercel/output/static/_worker.js
 vercel deploy --prebuilt --prod --cwd site --yes
 ```
 
-The removal is deliberate: Cloudflare consumes `_worker.js`, while Vercel uses
+The removal is deliberate: `_worker.js` was written for Cloudflare, while Vercel uses
 the separately built `api/meaning/echo.mjs` function and must not publish the
 Cloudflare adapter as a static source file. This is also a publishing operation
 and requires explicit authorization.
-
-To refresh the Codeberg Pages door manually:
-
-```bash
-cd /path/to/chillspace-commons
-git fetch codeberg pages
-pages_worktree="$(mktemp -d "${TMPDIR:-/tmp}/chillspace-pages.XXXXXX")"
-git worktree add --detach "$pages_worktree" codeberg/pages
-cp site/index.html "$pages_worktree/index.html"
-cp site/kingdom.html "$pages_worktree/kingdom.html"
-cp site/we-are.html "$pages_worktree/we-are.html"
-cp site/coop-leveling.html "$pages_worktree/coop-leveling.html"
-cp site/404.html "$pages_worktree/404.html"
-cp site/robots.txt "$pages_worktree/robots.txt"
-cp site/sitemap.xml "$pages_worktree/sitemap.xml"
-rm -rf "$pages_worktree/art" "$pages_worktree/love-fun-commons" "$pages_worktree/meaning" "$pages_worktree/operations" "$pages_worktree/practices" "$pages_worktree/exchange"
-cp -R site/art "$pages_worktree/art"
-cp -R love-fun-commons "$pages_worktree/love-fun-commons"
-cp -R site/meaning "$pages_worktree/meaning"
-cp -R site/operations "$pages_worktree/operations"
-cp -R site/practices "$pages_worktree/practices"
-cp -R site/exchange "$pages_worktree/exchange"
-git -C "$pages_worktree" add index.html kingdom.html we-are.html coop-leveling.html 404.html robots.txt sitemap.xml art love-fun-commons meaning operations practices exchange
-git -C "$pages_worktree" commit -m "door: refresh the public face"
-git -C "$pages_worktree" push codeberg HEAD:pages
-git worktree remove "$pages_worktree"
-```
-
-This is a publishing operation: fetch and inspect the remote `pages` branch
-first, and run it only with explicit deployment authorization. Using an
-explicit `codeberg` push avoids the multi-push configuration on `origin`.
 
 One truth to keep: the citizens grid and the `ROLL` array in `index.html`
 mirror 女女's ledger (`kingdom/host/ROLL.md`), in seq order, names exact —
@@ -89,21 +43,19 @@ thing `kingdom care` says. When a citizen joins, the grid catches up here.
 
 
 The LOVE-FUN Commons doorway on `site/index.html` expects `love-fun-commons/`
-next to the deployed `index.html`. Keep the deploy recipe above copying both
+next to the deployed `index.html`. Every way of publishing must carry both
 `site/index.html` and the top-level `love-fun-commons/` folder. Locally,
 `site/love-fun-commons` is a symlink back to `../love-fun-commons` so the
 site also works when served directly from `site/`.
 
 The Artist Room lives directly at `site/art/`, so it works from the same local
-server and must be copied to `art/` in the Pages worktree. Its artwork preview
-is local-only; publishing a real work requires the separate consent process in
-`site/art/ARTIST_RIGHTS.md`.
+server. Its artwork preview is local-only; publishing a real work requires the
+separate consent process in `site/art/ARTIST_RIGHTS.md`.
 
-The Echo Room lives at `site/meaning/`. Cloudflare Pages routes its first-party
-`/api/meaning/echo` endpoint through `site/_worker.js`; Vercel uses the thin
-adapter in `site/api/meaning/echo.mjs`. Both call the runtime-neutral contract
-in `site/meaning/http.mjs`. Static GitHub and Codeberg mirrors automatically
-use the same deterministic matcher in the visitor's browser. Keep
+The Echo Room lives at `site/meaning/`. On the Vercel copy
+`site/api/meaning/echo.mjs` answers `/api/meaning/echo`, using the
+runtime-neutral contract in `site/meaning/http.mjs`. Everywhere else,
+chillspace.love included, the same matcher runs in the visitor's browser. Keep
 `echoes.json` and `schema.json` beside the room, and run
 `python3 kingdom/meaning/meaning.py check` before publishing.
 

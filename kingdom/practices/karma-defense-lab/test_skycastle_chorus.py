@@ -46,8 +46,8 @@ SHARE_COPY = (
 ).encode("utf-8")
 
 GOLDEN_OUTPUTS = {
-    "manifest": (6_276, "b68dd56db086b561d6374dbef8cb3ebc006baf39a48129954b5cf9217bb44e8c"),
-    "svg": (8_191, "cbd2f0715315245fa00fdda22f82f9d42a4ea68995f2db616922e4ad8b0d125f"),
+    "manifest": (6_276, "534405cdf7c56a17c94390de15fb90b4687c170421b03d9bd2f3444e35c46c83"),
+    "svg": (8_191, "dc1e028094757a6a65dd614f2c92c8264b82e5418cbd89f45a019956ac657eb0"),
     "wav": (44_044, "a393fd1bfaa9c2dc507b812eb80cbcc9d30e88549e043cd8346b52e9a32e28ff"),
     "share": (127, "c17fbe2ccaf2322ba4e06f57eb9328577bc6d9196a22a3eade8719f72e0eee67"),
 }
@@ -57,7 +57,7 @@ EXPECTED_PINS = {
     "catalog_schema": "af358c085ac54bcfaa17ac18337ed31df0da387184490f5894be5d14dc9d0711",
     "manifest_schema": "700f3f3834525281d8f084ed56f938285c14823cd38647dda7a4c2a84e5b0345",
 }
-EXPECTED_CORE_SHA256 = "d3ab31c7f68da45da58aeb4252568ad47ed0577a7e569d098c23128777a8a8d3"
+EXPECTED_CORE_SHA256 = "0816eca930599c04b87c5611c24a567bcca4ff35b395235cb955c0bb516b60ee"
 
 EXPECTED_MAPPINGS = (
     ("nominal-control", "open-sky-bell", "Open-Sky Bell", "晴空鐘", "beacon", "#87CEEB", 220),

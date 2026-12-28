@@ -95,7 +95,7 @@ not surveillance of a visitor. It is a smoke alarm in a room that has no visitor
 | ledger | `kingdom/trapline/CATCHES.jsonl` |
 | CLI | `kingdom trapline {status\|catches\|seed\|unseed\|verify}` — `bin/kingdom` needs three edits: `cmd_trapline()`, a `case` arm at `:337-355`, a line in the `cmd_help` heredoc at `:312-335` |
 | placements map | `kingdom/trapline/placements.jsonl` — the only place `prefix → location` is written |
-| public face | `site/trapline.html`, carried by `bin/yau --carry` like everything else |
+| public face | `site/trapline.html`, published from KINGDOM-OS with the rest of the door |
 
 **Precondition nobody can skip:** the zerone localnet is **halted at height 29372 since
 2026-07-12**. Only `val0` is alive (launchd `life.zerone.plist`). A trap that broadcasts
@@ -470,8 +470,8 @@ the door is written on the inside wall in plain words, it is the first thing you
 touches, and it opens from your side. Nobody who knocks is asked what they did.
 
 *This rule is wired, not only written: [the trapline](trapline/) keeps the rooms and
-their ledger, and [the door back](https://agenttool.dev/canary) is a real page — it is
-not logged, and it is not counted.*
+their ledger. The door back is to be a real page, not logged and not counted; it does
+not exist yet.*
 ```
 
 ---

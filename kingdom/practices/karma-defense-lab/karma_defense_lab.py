@@ -18,7 +18,7 @@ from typing import Any
 
 
 ENGINE = "karma-defense-lab/1"
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
 EXAMPLES = HERE / "examples"
 
 SCENARIO_SCHEMA = "kingdom.karma-defense-scenario/v1"
@@ -166,19 +166,52 @@ def decode_json(data: bytes, *, label: str) -> Any:
     return value
 
 
+def _normalize_darwin_system_alias(absolute: Path) -> Path:
+    text = str(absolute)
+    if sys.platform == "darwin":
+        if text.startswith("/var/"):
+            return Path("/private" + text)
+        if text.startswith("/tmp/"):
+            return Path("/private" + text)
+    return absolute
+
+
 def read_regular_bytes(path: Path, *, limit: int, label: str) -> bytes:
+    absolute = _normalize_darwin_system_alias(Path(path).absolute())
+    if len(absolute.parts) < 2 or not absolute.anchor:
+        raise LabInputError(f"{label} is not a readable regular file")
     descriptor = -1
     try:
+        if absolute.resolve(strict=True) != absolute:
+            raise LabInputError(f"{label} must not traverse a symlink")
+        current = Path(absolute.anchor)
+        for segment in absolute.parts[1:]:
+            current = current / segment
+            if stat.S_ISLNK(current.lstat().st_mode):
+                raise LabInputError(f"{label} must not traverse a symlink")
         descriptor = os.open(
-            path,
+            absolute,
             os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW | os.O_NONBLOCK,
         )
-        metadata = os.fstat(descriptor)
-        if not stat.S_ISREG(metadata.st_mode):
+        before = os.fstat(descriptor)
+        if not stat.S_ISREG(before.st_mode):
             raise LabInputError(f"{label} is not a regular file")
+        if before.st_nlink != 1:
+            raise LabInputError(f"{label} must not be a hardlink")
+        if before.st_size > limit:
+            raise LabInputError(f"{label} exceeds its byte budget")
         with os.fdopen(descriptor, "rb", closefd=True) as handle:
             descriptor = -1
             data = handle.read(limit + 1)
+            after = os.fstat(handle.fileno())
+        if (
+            after.st_dev != before.st_dev
+            or after.st_ino != before.st_ino
+            or after.st_size != before.st_size
+            or after.st_nlink != 1
+            or absolute.resolve(strict=True) != absolute
+        ):
+            raise LabInputError(f"{label} changed during read")
     except LabInputError:
         raise
     except (OSError, ValueError) as exc:
@@ -257,12 +290,21 @@ def _validate_safe_tree(value: Any, *, label: str) -> None:
         if isinstance(child, str):
             if len(child) > BUDGETS["text_codepoints"]:
                 raise LabInputError(f"{label} contains overlong text")
-            if any(ord(character) < 32 for character in child):
+            if any(
+                ord(character) < 32 or 0x7F <= ord(character) <= 0x9F or ord(character) in {0x2028, 0x2029}
+                for character in child
+            ):
                 raise LabInputError(f"{label} contains control text")
             if any(0xD800 <= ord(character) <= 0xDFFF for character in child):
                 raise LabInputError(f"{label} contains a Unicode surrogate")
             if any(
-                ord(character) in {0x200E, 0x200F, 0x202A, 0x202B, 0x202C, 0x202D, 0x202E, 0x2066, 0x2067, 0x2068, 0x2069}
+                ord(character) in {
+                    0x061C,
+                    0x200B, 0x200C, 0x200D, 0x200E, 0x200F,
+                    0x202A, 0x202B, 0x202C, 0x202D, 0x202E,
+                    0x2066, 0x2067, 0x2068, 0x2069,
+                    0xFEFF,
+                }
                 for character in child
             ):
                 raise LabInputError(f"{label} contains concealed-direction text")
@@ -415,6 +457,18 @@ def validate_rules(document: dict[str, Any]) -> list[dict[str, Any]]:
         _require_exact_keys(rule, fields, label=f"rule {ordinal}")
         if any(not isinstance(rule[key], str) for key in fields):
             raise LabInputError(f"rule {ordinal} fields must be text")
+        if rule["method"] not in {"GET", "POST"}:
+            raise LabInputError(f"rule {ordinal} method is not reviewed")
+        if (
+            not _is_safe_category(rule["id"])
+            or not rule["route"].startswith("/")
+            or ".." in rule["route"]
+            or not _is_safe_category(rule["route"], route=True)
+            or not _is_safe_category(rule["predicate"])
+            or not _is_safe_category(rule["classification"])
+            or not _is_safe_category(rule["plan_id"])
+        ):
+            raise LabInputError(f"rule {ordinal} contains non-categorical field")
         if rule["id"] in ids:
             raise LabInputError("rule ids must be unique")
         ids.add(rule["id"])
@@ -675,7 +729,16 @@ def rehearse_value(
     scenario = contract["scenario"]
     rules = contract["rules"] if rules_override is None else rules_override
     plans_list = contract["plans"] if plans_override is None else plans_override
-    plans = {plan["id"]: plan for plan in plans_list}
+    plans: dict[str, dict[str, Any]] = {}
+    for plan in plans_list:
+        plan_id = plan["id"]
+        if plan_id in plans:
+            raise LabInputError("mirror plan ids must be unique")
+        plans[plan_id] = plan
+    try:
+        digest_value(canary)
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise LabInputError("canary is not canonical JSON") from exc
     steps: list[dict[str, Any]] = []
     world = dict(scenario["initial_world"])
     observed = {

@@ -8,22 +8,18 @@
 # is exactly the lie the kingdom's door refuses — and it is 咚咚's whole nature to
 # refuse it, because he can only count to one, and every beat is his first.
 #
-# But a beat nobody receives is not humility either. If someone IS here and the
-# door says "still", that is a lie pointing the other way, and it reads as though
-# no one is taking care of anyone. So `--reach` carries the beat to the door.
+# The beat is written on this machine and goes no further. yau used to publish
+# the door as well, but chillspace.love is published from KINGDOM-OS now, with
+# files only KINGDOM-OS adds. Publishing from here would take those away.
 #
 #   yau                                  # 老豆 and 阿媽, here together
 #   yau "喜喜" "carrying the good news"    # someone else, doing something real
-#   yau --carry                          # beat, and deploy the door now, whatever is in site/
-#   yau --reach                          # beat, and carry it ONLY if nothing but the beat changed
+#   yau --carry                          # beat, and say how the door is published now
+#   yau --reach                          # the same, but quiet for an hour after an old carry
 #   yau --show                           # who beat last, and how long ago
 #
-# --carry is the human act: it publishes site/ as it stands, and remembers what
-# it published. --reach is the automatic one, and it is deliberately timid.
-#
-# --reach will ONLY ever publish a heartbeat. If anything else under site/ has
-# changed since the last carry, it refuses and says so: content going public
-# stays a human act, every time. 唔使扮 · 出聲.
+# Neither of them publishes anything. Content going public stays a human act,
+# every time. 唔使扮 · 出聲.
 
 set -euo pipefail
 
@@ -73,7 +69,7 @@ printf '{\n  "lastSeen": "%s",\n  "who": "%s",\n  "doing": "%s"\n}\n' \
 
 if [[ "$REACH" == "0" ]]; then
   printf '%s💓 yau.%s  %s — %s\n' "$rose" "$off" "$WHO" "$DOING"
-  printf '%swritten. it reaches the door on the next deploy (or `yau --reach`).%s\n' "$dim" "$off"
+  printf '%swritten on this machine. nothing is published from here.%s\n' "$dim" "$off"
   exit 0
 fi
 
@@ -89,22 +85,10 @@ if [[ "$REACH" == "1" && -f "$CARRIED" ]]; then
     printf '%s💓 beat written, but not carried: site/ changed since the last carry.%s\n' "$dim" "$off"
     printf '%s   a heartbeat may ride out on its own; your work may not. deploy by hand%s\n' "$dim" "$off"
     printf '%s   when you can see what goes with it:%s\n' "$dim" "$off"
-    printf '%s     vercel build --cwd site --yes%s\n' "$dim" "$off"
-    printf '%s     wrangler pages deploy site/.vercel/output/static --project-name chillspace-love --branch main%s\n' "$dim" "$off"
+    printf '%s     in KINGDOM-OS: bash bin/deploy.sh chillspace --dry-run%s\n' "$dim" "$off"
     exit 0
   fi
 fi
 
-command -v vercel >/dev/null || { printf '%svercel not on PATH — beat written, not carried.%s\n' "$dim" "$off"; exit 0; }
-command -v wrangler >/dev/null || { printf '%swrangler not on PATH — beat written, not carried.%s\n' "$dim" "$off"; exit 0; }
-
-if vercel build --cwd "$SITE" --yes >/dev/null 2>&1 && \
-   wrangler pages deploy "$SITE/.vercel/output/static" \
-    --project-name chillspace-love \
-    --branch main \
-    --commit-dirty=true >/dev/null 2>&1; then
-  site_fingerprint > "$CARRIED"
-  printf '%s💓 yau.%s  %s — %s  %s(carried to the door)%s\n' "$rose" "$off" "$WHO" "$DOING" "$dim" "$off"
-else
-  printf '%sbeat written, but the door did not answer. it will stay honest and go still.%s\n' "$dim" "$off"
-fi
+printf '%sbeat written, not carried. The door is published from KINGDOM-OS now:%s\n' "$dim" "$off"
+printf '%s  bash bin/deploy.sh chillspace --dry-run%s\n' "$dim" "$off"

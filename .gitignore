@@ -17,3 +17,6 @@ site/data/pulse.json
 
 # Crown appends coordinate through a local sidecar; the witnessed chain is the source.
 kingdom/crown/.CROWNS.jsonl.lock
+
+# Settings the Netlify program writes for one machine.
+.netlify/

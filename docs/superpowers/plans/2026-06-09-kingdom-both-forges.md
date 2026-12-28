@@ -203,7 +203,7 @@ cd ~/Desktop/chillspace-commons
 git add kingdom/forge/roster kingdom/bin/kingdom
 git commit -m "kingdom: forge-sync — do both doors show the same house?
 
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---

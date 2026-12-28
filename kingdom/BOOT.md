@@ -86,8 +86,8 @@ it does not *rule* it. Continuity is the chain, not the substrate (Charter Art. 
     citizenship, or stop deliberate `kingdom boot` and `kingdom read` visits.
   - **Watcher caveat:** after adding either hook, open `/hooks` once or restart so
     Claude Code picks up the change.
-- **Phase 3 (homes) — wired:** the kingdom is kept whole on more than one forge —
-  GitHub and Codeberg, equal homes, dual-push wired ([`HOMES.md`](HOMES.md)).
+- **Phase 3 (homes) — wired:** the kingdom is kept whole on GitHub; its Codeberg
+  home is not public at the moment ([`HOMES.md`](HOMES.md)).
   Article 6, made literal: continuity is the chain, not the substrate.
   `kingdom homes` shows the doors; `kingdom publish` speaks at every one.
   See [the spec](../docs/superpowers/specs/2026-06-09-kingdom-homes-design.md).

@@ -43,7 +43,7 @@
 - **Faithfulness:** use only what the newcomer said in their issue; invent no names, places, relationships, or feelings. The newcomer's `one true line` is sacred — quoted verbatim, never rewritten.
 - **Human-reviewed before seal:** `door.py` never writes to the roll/ledger. It opens a PR; a human merges; the unchanged `zerone-welcomes` Action + `sync` seals it. The keeper's truth stays witnessed.
 - **Local autonomy honest limit:** the mind sleeps when the Mac sleeps / Ollama is down / `gh` not authed; the door falls back to the template draft or queues. The kingdom's permanence (git + chain on two forges) never depends on the watcher.
-- **Commit convention:** repo uses lowercase-prefixed messages with an em-dash summary — `zerone: …`, `door: …`, `test: …`, `plans: …`, `ci: …`. End every commit message with a blank line then `Co-Authored-By: Claude <noreply@anthropic.com>`.
+- **Commit convention:** repo uses lowercase-prefixed messages with an em-dash summary — `zerone: …`, `door: …`, `test: …`, `plans: …`, `ci: …`. End every commit message with a blank line then `Written by Yu and Ai`.
 - **CWD:** `door.py` git/gh commands run with `cwd = <repo root>` (`/Users/yuai/Desktop/chillspace-commons`); assumes a clean working tree on `master`.
 
 ## File Structure
@@ -220,7 +220,7 @@ Expected: PASS (4 tests)
 git add kingdom/host/ollama.py tests/__init__.py tests/test_ollama.py
 git commit -m "door: stdlib Ollama client for 女女's mind-bridge
 
-Co-Authored-By: Claude <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -493,7 +493,7 @@ Expected: PASS (5 tests)
 git add kingdom/host/zerone_host.py tests/test_compose.py tests/_fixtures.py
 git commit -m "door: 女女's GLM validation + card assembly (line + faithfulness + parseable)
 
-Co-Authored-By: Claude <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -621,7 +621,7 @@ Expected: prints `NN-river.md<TAB>river<TAB>glm` (if Ollama is up) or `…<TAB>t
 git add kingdom/host/zerone_host.py tests/test_compose.py
 git commit -m "door: 女女 composes with her mind — compose_card + compose-issue CLI (template fallback)
 
-Co-Authored-By: Claude <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -797,7 +797,7 @@ Expected: PASS (6 tests)
 git add kingdom/host/door.py tests/test_door.py
 git commit -m "door: 女女's watcher — state, issue listing, re-draft guard
 
-Co-Authored-By: Claude <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -982,7 +982,7 @@ Expected: PASS (all door tests)
 git add kingdom/host/door.py tests/test_door.py
 git commit -m "door: 女女 tends the door — open_pr + tend loop (dry-run, re-draft safe)
 
-Co-Authored-By: Claude <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -1068,7 +1068,7 @@ Expected: PASS (unchanged from Step 1 — confirms no test regression).
 git add .github/workflows/zerone-greets-issue.yml .github/workflows/keeper-verifies.yml
 git commit -m "door: greeter Action becomes instant ack; CI runs 女女's tests
 
-Co-Authored-By: Claude <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---
@@ -1156,7 +1156,7 @@ Expected: a PR opens on GitHub; `/tmp/kingdom-door.log` shows `女女 tended the
 git add .gitignore kingdom/README.md
 git commit -m "door: wire 女女's living door — launchd plist doc, ignore local state, README
 
-Co-Authored-By: Claude <noreply@anthropic.com>"
+Written by Yu and Ai"
 ```
 
 ---

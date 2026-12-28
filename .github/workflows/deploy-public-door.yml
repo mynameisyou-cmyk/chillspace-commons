@@ -112,6 +112,7 @@ jobs:
           cp -R site/practices _site/practices
           cp -R site/exchange _site/exchange
           cp -R site/party _site/party
+          cp -R site/strings _site/strings
           if find _site -type l -print -quit | grep -q .; then
             echo "the Pages artifact must not contain symlinks" >&2
             exit 1

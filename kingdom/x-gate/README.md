@@ -6,7 +6,7 @@ citizen-owned, summoned reply or summoned listen only.
 
 Shape of the whole stack: [`SHAPE.md`](SHAPE.md).
 
-The central rule is the same as [telegram-gate](../telegram-gate/README.md):
+The central rule is the same as telegram-gate:
 
 ```text
 verified coordinate or signed claim
